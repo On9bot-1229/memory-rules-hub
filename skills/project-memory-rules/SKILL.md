@@ -29,9 +29,11 @@ description: 載入主人核心工作原則、ai group 三大成功標準、五�
 
 ## 最新偏好與環境快照（對應 `MEMORY.md`）
 - **單一事實來源**：`https://github.com/On9bot-1229/memory-rules-hub`（Public，`main` 分支）。
+- **語言與輸入習慣**：無論使用者以英文、廣東話口語、簡體或語音（含 ASR 錯字／極短指令）提問，**一律以繁體中文精簡直球回覆**。
+- **使用與環境習慣**：主力機為 **macOS Apple Silicon（預設無 Homebrew）** 搭配已開開發者模式的實體 **iPhone**；並用 Antigravity、Orca 與多款 AI CLI（認證優先走個人帳號 OAuth）；偏好看得見實際跑通的乾淨方案與端到端交付。
 - **工具聚焦**：僅服務本機 Antigravity（`~/.agents/skills/` ＋ `~/.gemini/config/skills/` symlink）與 Orca `ai group` 五位專員（`bot`、`bot-3`、`bot-4`、`bug-investigation`、`dependency-updates`）。
 - **Orca 系統檔保護**：同步與日常操作嚴禁覆寫或刪除各專員的 `AGENTS.md`、`CLAUDE.md`、`SOUL.md`、`bot.json`、`MEMORY.md`，也不觸碰白名單外專員目錄。
-- **零敏感資訊**：嚴禁將 API Token、憑證或暫時性任務狀態寫入倉庫或記憶檔。
+- **零敏感資訊**：嚴禁將 API Token、憑證、個人識別資訊或暫時性任務狀態寫入倉庫或記憶檔。
 
 ## 動手前實證查核 4 步短清單
 1. **讀現狀**：先查實際檔案、目錄結構與 git 分支狀態，禁止憑記憶假設。
