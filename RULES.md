@@ -1,20 +1,20 @@
 # 專案工作規則（RULES）
 
-## 1. 溝通與決策原則（核心偏好）
-- 預設使用**繁體中文**溝通、撰寫文件與整理摘要，回覆保持精簡直接。
-- **主動決策原則**：當使用者給出開放式授權（例如「你自己決定」、「給我最好的辦法」）或需求有明顯最佳實踐時，Agent 應直接拍板最佳方案並落地執行，不要反覆拋出選擇題讓使用者決定。
+> 極簡高訊號執行準則：去廢話、先查證、小步驗收、把教訓寫進結構。
 
-## 2. 記憶與規則持久化架構（Skill + GitHub 雙軌合一）
-- **即時入口（Primary Entry）**：自訂 Skill `project-memory-rules`
-  - 在任何新對話的 `<skills>` 清單中皆可見，負責零延遲載入核心規則與最新記憶快照。
-- **永久版本庫（Versioned Backup）**：GitHub 公開倉庫 `On9bot-1229/memory-rules-hub` 的 `main` 分支
-  - 負責保存完整歷史紀錄與專案規則檔（`AGENTS.md`、`GEMINI.md`、`RULES.md`、`MEMORY.md`），供網頁隨時檢視與 Git 追溯。
+## 核心工作原則
+- **繁體中文精簡直球**：結論與產出優先，去除客套廢話。
+- **開放授權主動拍板**：需求明確或有最佳實踐時直接決定並執行，避免反覆拋出選擇題。
+- **動手前必先實證查核**：修改程式碼或系統前先讀取實際檔案／目錄／命令輸出確認現狀，禁止憑記憶盲改。
+- **小步 PR 與零自動合併**：變更小步且可驗證，優先 feature branch + PR 合併至 `main`，未獲明確要求不自行合併。
+- **無執行證據不結案（Prove It Works）**：回報完成必附實際指令輸出或測試證據。
+- **錯誤轉結構（Encode Lessons in Structure）**：重複踩坑優先轉化為腳本檢查、護欄或短規則，而非堆砌長篇文字。
 
-## 3. 開發與版本控制規範
-- 程式碼與設定修改前，先確認現狀再動手，保持變更小步且可驗證。
-- Git commit 訊息清楚描述變更意圖；除明確要求外，優先透過 feature branch 與 Pull Request 合併至 `main`。
+## 雙邊同步 SOP
+有新長期偏好、關鍵決策或可跨對話複用的踩坑教訓時，須同步完成兩步：
+1. 透過 feature branch + PR 更新 `On9bot-1229/memory-rules-hub` 的 `MEMORY.md`（若涉及規則或契約則同步更新 `RULES.md`、`GOALS.md` 與 `skills/project-memory-rules/SKILL.md`）。
+2. 執行 `./scripts/sync-hub.sh --dry-run` 檢查預覽清單，確認無誤後執行 `./scripts/sync-hub.sh --apply` 同步本機 Antigravity 與 Orca 五位專員。
 
-## 4. 自動同步 SOP
-每當有新決策、新偏好或階段性成果需要記住時，Agent 必須在同一回合同步完成以下兩步：
-1. 使用 `update_skill`（或 `save_skill`）更新 `project-memory-rules` 的記憶快照。
-2. 透過本地 git 或 `gh api` 將更新同步推至 `On9bot-1229/memory-rules-hub` 的 `main` 分支（或開 PR 合併）。
+## 安全與系統檔護欄
+- **零敏感資訊**：嚴禁將任何 API Token、憑證、密鑰或暫時性任務進度寫入倉庫、Skill 或記憶檔。
+- **Orca 系統檔只讀保護**：同步流程嚴禁修改、覆寫或刪除 Orca 專員目錄中的 `AGENTS.md`、`CLAUDE.md`、`SOUL.md`、`bot.json`、`MEMORY.md`，亦不可觸碰白名單外專員目錄。
