@@ -1,17 +1,20 @@
 # GEMINI.md
 
-本檔案為專案層級的 Gemini / Antigravity 規則入口，與全域自訂 Skill `project-memory-rules` 雙軌同步。
+本檔案為 Gemini / Antigravity 專案規則入口，與 `skills/project-memory-rules/SKILL.md` 及 `scripts/sync-hub.sh` 保持單一來源同步。
 
-- 詳細工作規則與同步 SOP 見 [`RULES.md`](./RULES.md)。
-- 專案記憶與使用者偏好見 [`MEMORY.md`](./MEMORY.md)。
+- 目標與五角色證據契約：[`GOALS.md`](./GOALS.md)
+- 工作原則與雙邊同步 SOP：[`RULES.md`](./RULES.md)
+- 跨對話長期記憶與偏好：[`MEMORY.md`](./MEMORY.md)
+- 雙核心短技能與同步腳本：[`skills/`](./skills/)、[`scripts/sync-hub.sh`](./scripts/sync-hub.sh)
 
 ## 快速規則摘要
-1. 預設以**繁體中文**溝通，回覆精簡直接。
-2. 遇到開放式授權時，**主動選擇最佳實踐並執行**，不反覆丟選擇題。
-3. 重要決策或記憶更新須同步寫回 `On9bot-1229/memory-rules-hub` 的 `main` 分支與 `project-memory-rules` Skill。
+1. 預設**繁體中文**、結論優先、去廢話；開放授權時主動拍板執行。
+2. 動手前先讀現狀實證查核；變更小步走 feature branch + PR，不自行合併，無執行證據不結案。
+3. 重要偏好或教訓更新後，透過 PR 寫回本倉庫並執行 `./scripts/sync-hub.sh --apply` 同步本機 Antigravity 與 Orca 五位專員。
 
 ## 未掛載環境快速讀取
-在新對話未 clone 本倉庫時，可使用以下指令即時載入 `main` 分支記憶：
 ```bash
+gh api repos/On9bot-1229/memory-rules-hub/contents/GOALS.md --jq .content | base64 -d
+gh api repos/On9bot-1229/memory-rules-hub/contents/RULES.md --jq .content | base64 -d
 gh api repos/On9bot-1229/memory-rules-hub/contents/MEMORY.md --jq .content | base64 -d
 ```

@@ -1,18 +1,21 @@
 # AGENTS.md
 
-開始執行任務前，請先閱讀以下兩份文件（並確認已載入全域 Skill `project-memory-rules`）以取得最新上下文與規則：
+開始執行任務前，請先確認已載入 `project-memory-rules` Skill 並閱讀以下核心文件：
 
-1. [`RULES.md`](./RULES.md) — 溝通語言、主動決策原則、開發流程與自動同步 SOP。
-2. [`MEMORY.md`](./MEMORY.md) — 專案背景、已確認的使用者偏好與最新記憶紀錄。
+1. [`GOALS.md`](./GOALS.md) — `ai group` 三大成功標準、工具支援範圍與五角色驗收證據契約。
+2. [`RULES.md`](./RULES.md) — 核心工作原則、小步 PR 規範、雙邊同步 SOP 與系統檔護欄。
+3. [`MEMORY.md`](./MEMORY.md) — 長期環境背景、使用者偏好與關鍵記憶紀錄。
+4. [`skills/`](./skills/) — 雙核心短技能（`project-memory-rules`、`memory-reflect`）。
+5. [`scripts/sync-hub.sh`](./scripts/sync-hub.sh) — 本機 Antigravity 與 Orca `ai group` 五位專員冪等同步腳本。
 
 ## 核心要求
-- 預設使用**繁體中文**回覆與撰寫文件。
-- 使用者給出開放式授權時，主動拍板最佳方案並直接執行，避免反覆拋出選擇題。
-- 完成重要決策或偏好更新後，務必同步更新 `MEMORY.md`（推至 `main`）與自訂 Skill `project-memory-rules`。
+- **繁體中文精簡直球**；開放授權時主動拍板最佳方案並落地。
+- **動手前先實證查核**，變更走小步 feature branch + PR（不自行合併），結案必附實際指令／測試輸出證據。
+- 有新長期偏好或可複用教訓時，更新 `MEMORY.md`（走 PR）並執行 `./scripts/sync-hub.sh --apply` 同步本機。
 
 ## 跨專案快速讀取（未掛載本 Repo 的新對話）
-若新對話未自動 clone 本倉庫，可直接執行以下指令從 `main` 分支讀取最新記憶與規則：
 ```bash
-gh api repos/On9bot-1229/memory-rules-hub/contents/MEMORY.md --jq .content | base64 -d
+gh api repos/On9bot-1229/memory-rules-hub/contents/GOALS.md --jq .content | base64 -d
 gh api repos/On9bot-1229/memory-rules-hub/contents/RULES.md --jq .content | base64 -d
+gh api repos/On9bot-1229/memory-rules-hub/contents/MEMORY.md --jq .content | base64 -d
 ```
